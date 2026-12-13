@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+	  To build against your installed copy of Runeline, write your build command like so:
+
+	  dotnet build -p:GameManaged="C:/Program Files (x86)/Steam/steamapps/common/Runeline/Runeline_Data/Managed"
+
+	  With GameManaged pointing to the managed folder in the install directory. On Mac, It'll look more like this:
+	  Runeline.app/Contents/Resources/Data/Managed
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ResourceIdentifier</AssemblyName>
+    <RootNamespace>ResourceIdentifier</RootNamespace>
+    <ModId>inj_resource_identifier</ModId>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>portable</DebugType>
+
+    <RepoRoot>$(MSBuildThisFileDirectory)../../GnosticGames/Runeline/</RepoRoot>
+    <UnityVersion Condition="'$(UnityVersion)' == ''">6000.3.11f1</UnityVersion>
+
+    <GameAssemblies     Condition="'$(GameManaged)' != ''">$(GameManaged)</GameAssemblies>
+    <UnityAssemblies    Condition="'$(GameManaged)' != ''">$(GameManaged)</UnityAssemblies>
+    <NewtonsoftAssembly Condition="'$(GameManaged)' != ''">$(GameManaged)/Newtonsoft.Json.dll</NewtonsoftAssembly>
+    <HarmonyAssembly    Condition="'$(GameManaged)' != ''">$(GameManaged)/0Harmony.dll</HarmonyAssembly>
+
+    <GameAssemblies    Condition="'$(GameManaged)' == ''">$(RepoRoot)Library/ScriptAssemblies</GameAssemblies>
+    <UnityAssemblies   Condition="'$(GameManaged)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">/Applications/Unity/Hub/Editor/$(UnityVersion)/Unity.app/Contents/Resources/Scripting/Managed/UnityEngine</UnityAssemblies>
+    <UnityAssemblies   Condition="'$(GameManaged)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">C:/Program Files/Unity/Hub/Editor/$(UnityVersion)/Editor/Data/Managed/UnityEngine</UnityAssemblies>
+    <HarmonyAssembly   Condition="'$(GameManaged)' == ''">$(RepoRoot)Assets/Plugins/Harmony/0Harmony.dll</HarmonyAssembly>
+
+    <ModsFolder Condition="'$(ModsFolder)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Gnostic Games/Runeline/Mods</ModsFolder>
+    <ModsFolder Condition="'$(ModsFolder)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">$(USERPROFILE)/AppData/LocalLow/Gnostic Games/Runeline/Mods</ModsFolder>
+    <ModsFolder Condition="'$(ModsFolder)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.config/unity3d/Gnostic Games/Runeline/Mods</ModsFolder>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(GameManaged)' == ''">
+    <NewtonsoftCandidate Include="$(RepoRoot)Library/PackageCache/com.unity.nuget.newtonsoft-json@*/Runtime/Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(GameManaged)' == ''">
+    <NewtonsoftAssembly>@(NewtonsoftCandidate)</NewtonsoftAssembly>
+  </PropertyGroup>
+
+  <!-- Private="false" so that they don't ship with the mod, since they're already shipped with the game -->
+  <ItemGroup>
+    <Reference Include="Grid.Placing"            HintPath="$(GameAssemblies)/Grid.Placing.dll"            Private="false" />
+    <Reference Include="Registries.Core"         HintPath="$(GameAssemblies)/Registries.Core.dll"         Private="false" />
+    <Reference Include="Resources.Core"          HintPath="$(GameAssemblies)/Resources.Core.dll"          Private="false" />
+    <Reference Include="Resources.Impl"          HintPath="$(GameAssemblies)/Resources.Impl.dll"          Private="false" />
+    <Reference Include="Buildings.Core"          HintPath="$(GameAssemblies)/Buildings.Core.dll"          Private="false" />
+    <Reference Include="Menus.Widgets"           HintPath="$(GameAssemblies)/Menus.Widgets.dll"           Private="false" />
+    <Reference Include="Modding.Core"            HintPath="$(GameAssemblies)/Modding.Core.dll"            Private="false" />
+    <Reference Include="GnosticGames.Apocryphon" HintPath="$(GameAssemblies)/GnosticGames.Apocryphon.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule"  HintPath="$(UnityAssemblies)/UnityEngine.CoreModule.dll"  Private="false" />
+    <Reference Include="Newtonsoft.Json"         HintPath="$(NewtonsoftAssembly)"                          Private="false" />
+    <Reference Include="0Harmony"                HintPath="$(HarmonyAssembly)"                             Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModContent Include="mod/**/*" />
+  </ItemGroup>
+
+  <Target Name="InstallMod" AfterTargets="Build">
+    <Copy SourceFiles="@(ModContent)" DestinationFiles="@(ModContent->'$(ModsFolder)/$(ModId)/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModsFolder)/$(ModId)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Installed $(ModId) to $(ModsFolder)/$(ModId)" />
+  </Target>
+
+</Project>

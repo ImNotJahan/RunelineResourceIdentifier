@@ -1,0 +1,10 @@
+{
+  "id": "inj_resource_identifier",
+  "name": "Resource Identifier!",
+  "author": "ImNotJahan",
+  "version": "1.0.0",
+  "description": "Adds a module which can tell you exactly which resource is in a slot!",
+  "gameVersion": "0.6.4",
+  "assemblies": ["ResourceIdentifier.dll"],
+  "preview": "preview.png"
+}
