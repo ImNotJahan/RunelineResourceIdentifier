@@ -1,0 +1,9 @@
+{
+  "BuildingNames": {
+    "inj_resource_identifier:resource_identifier": "Resource identifier"
+  },
+  "Tooltips": {
+    "inj_resource_identifier:resource_identifier": "Tells you what the type of an item is",
+    "IDENTIFY": "IDENTIFY SLOT - Writes the ID of the item in SLOT to DAT. Item IDs also have labels, written like R_WOOD (R_ for resource). Gives -1 if the slot is empty"
+  }
+}

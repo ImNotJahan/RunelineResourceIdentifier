@@ -48,14 +48,17 @@
 
   <!-- Private="false" so that they don't ship with the mod, since they're already shipped with the game -->
   <ItemGroup>
-    <Reference Include="Grid.Placing"            HintPath="$(GameAssemblies)/Grid.Placing.dll"            Private="false" />
-    <Reference Include="Registries.Core"         HintPath="$(GameAssemblies)/Registries.Core.dll"         Private="false" />
-    <Reference Include="Resources.Core"          HintPath="$(GameAssemblies)/Resources.Core.dll"          Private="false" />
-    <Reference Include="Resources.Impl"          HintPath="$(GameAssemblies)/Resources.Impl.dll"          Private="false" />
-    <Reference Include="Buildings.Core"          HintPath="$(GameAssemblies)/Buildings.Core.dll"          Private="false" />
-    <Reference Include="Menus.Widgets"           HintPath="$(GameAssemblies)/Menus.Widgets.dll"           Private="false" />
-    <Reference Include="Modding.Core"            HintPath="$(GameAssemblies)/Modding.Core.dll"            Private="false" />
-    <Reference Include="GnosticGames.Apocryphon" HintPath="$(GameAssemblies)/GnosticGames.Apocryphon.dll" Private="false" />
+    <Reference Include="Grid.Placing"            HintPath="$(GameAssemblies)/Grid.Placing.dll"             Private="false" />
+    <Reference Include="Registries.Core"         HintPath="$(GameAssemblies)/Registries.Core.dll"          Private="false" />
+    <Reference Include="Buildings.Impl"          HintPath="$(GameAssemblies)/Buildings.Impl.dll"           Private="false" />
+    <Reference Include="Info"                    HintPath="$(GameAssemblies)/Info.dll"                     Private="false" />
+    <Reference Include="Assembler.VM"            HintPath="$(GameAssemblies)/Assembler.VM.dll"             Private="false" />
+    <Reference Include="Resources.Core"          HintPath="$(GameAssemblies)/Resources.Core.dll"           Private="false" />
+    <Reference Include="Resources.Impl"          HintPath="$(GameAssemblies)/Resources.Impl.dll"           Private="false" />
+    <Reference Include="Buildings.Core"          HintPath="$(GameAssemblies)/Buildings.Core.dll"           Private="false" />
+    <Reference Include="Menus.Widgets"           HintPath="$(GameAssemblies)/Menus.Widgets.dll"            Private="false" />
+    <Reference Include="Modding.Core"            HintPath="$(GameAssemblies)/Modding.Core.dll"             Private="false" />
+    <Reference Include="GnosticGames.Apocryphon" HintPath="$(GameAssemblies)/GnosticGames.Apocryphon.dll"  Private="false" />
     <Reference Include="UnityEngine.CoreModule"  HintPath="$(UnityAssemblies)/UnityEngine.CoreModule.dll"  Private="false" />
     <Reference Include="Newtonsoft.Json"         HintPath="$(NewtonsoftAssembly)"                          Private="false" />
     <Reference Include="0Harmony"                HintPath="$(HarmonyAssembly)"                             Private="false" />
