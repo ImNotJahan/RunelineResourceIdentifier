@@ -1,4 +1,4 @@
-using Buildings.Modules;
+using Buildings.Impl.Modules;
 using Resources.Core;
 using Newtonsoft.Json.Linq;
 using Registries.Core.Sprites;
